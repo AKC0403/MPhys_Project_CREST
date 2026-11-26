@@ -1,4 +1,4 @@
-function [Voc_rad_array_K, deltaVoc_rad_K] = Kaiser(E, m, p0, Phi_AM1point5_eV, Phi_BB_CL, E_Phi_eV, k_eV, T_K, q)
+function [Voc_rad_array_K, deltaVoc_rad_K, sigma_s_array_K, E_opt_array_K] = Kaiser(E, m, p0, Phi_AM1point5_eV, Phi_BB_CL, E_Phi_eV, k_eV, T_K, q, validStart, validEnd)
 
 Voc_rad_array_K = zeros(size(m,1),size(m,2)); %Creates array of size 250x64 (size of spatial map)
 E_opt_array_K = zeros(size(m,1),size(m,2));
@@ -7,7 +7,7 @@ deltaVoc_rad_K = zeros(size(m,1),size(m,2));
 
 E_fit = E(:);
 
-validRegion = E >= 1.45 & E <= 1.60 & isfinite(E);
+validRegion = E >= validStart & E <= validEnd & isfinite(E);
 
 E_fit = E_fit(validRegion);
 
