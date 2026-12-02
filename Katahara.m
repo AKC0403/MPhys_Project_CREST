@@ -1,4 +1,4 @@
-function [Voc_rad_array_Kata, deltaVoc_rad_Kata, gamma_array_Kata, theta_array_Kata] = Katahara(E, m, p0, Phi_AM1point5_eV, Phi_BB_CL, E_Phi_eV, k_eV, T_K, q, Eg_eV)
+function [Voc_rad_array_Kata, deltaVoc_rad_Kata, gamma_array_Kata, theta_array_Kata] = Katahara(E, m, p0, Phi_AM1point5_eV, Phi_BB_CL, E_Phi_eV, k_eV, T_K, q, Eg_eV, validStart, validEnd)
 
 Voc_rad_array_Kata = zeros(size(m,1),size(m,2)); %Creates array of size 250x64 (size of spatial map)
 gamma_array_Kata = zeros(size(m,1),size(m,2));
@@ -7,7 +7,7 @@ deltaVoc_rad_Kata = zeros(size(m,1),size(m,2));
 
 E_fit = E(:);
 
-validRegion = E >= 1.35 & E <= 1.60 & isfinite(E);
+validRegion = E >= validStart & E <= validEnd & isfinite(E);
 
 E_fit = E_fit(validRegion);
 
