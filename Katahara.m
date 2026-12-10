@@ -29,7 +29,7 @@ for i = 1:size(m,1) %Move across all vertical points
         CL_fit = CL_intensity(validRegion);
 
         %fit Katahara
-        error_function = @(p) sum((model(p,E_fit)-CL_fit).^2) + 1e12*(p(2)<1 || p(2)>2.5);
+        error_function = @(p) sum((model(p,E_fit)-CL_fit).^2) + 1e12*(p(2)<1 || p(2)>2);
         p_best = fminsearch(error_function,p0,options);
 
         gamma_best = p_best(1);
